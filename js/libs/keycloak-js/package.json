@@ -1,6 +1,6 @@
 {
   "name": "keycloak-js",
-  "version": "26.0.17",
+  "version": "26.0.17-log-user-deletion",
   "type": "module",
   "description": "A client-side JavaScript OpenID Connect library that can be used to secure web applications.",
   "exports": {
