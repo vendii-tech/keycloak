@@ -648,7 +648,6 @@ public class UserResource {
         UserRepresentation userRepresentation = ModelToRepresentation.toBriefRepresentation(user);
         List<String> attributeKeys = List.of("lastLogin", "role", "organization");
         Map<String, List<String>> userAttributes = attributeKeys.stream()
-                .filter(key -> user.getFirstAttribute(key) != null)
                 .collect(Collectors.toMap(
                         key -> key,
                         key -> Collections.singletonList(user.getFirstAttribute(key))
