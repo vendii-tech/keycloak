@@ -645,9 +645,22 @@ public class UserResource {
     public Response deleteUser() {
         auth.users().requireManage(user);
 
+        UserRepresentation userRepresentation = ModelToRepresentation.toBriefRepresentation(user);
+        List<String> attributeKeys = List.of("lastLogin", "role", "organization");
+        Map<String, List<String>> userAttributes = attributeKeys.stream()
+                .filter(key -> user.getFirstAttribute(key) != null)
+                .collect(Collectors.toMap(
+                        key -> key,
+                        key -> Collections.singletonList(user.getFirstAttribute(key))
+                ));
+        userRepresentation.setAttributes(userAttributes);
+
         boolean removed = new UserManager(session).removeUser(realm, user);
         if (removed) {
-            adminEvent.operation(OperationType.DELETE).resourcePath(session.getContext().getUri()).success();
+            adminEvent.clone(session)
+                    .operation(OperationType.DELETE)
+                    .representation(userRepresentation)
+                    .resourcePath(session.getContext().getUri()).success();
             return Response.noContent().build();
         } else {
             throw ErrorResponse.error("User couldn't be deleted", Status.BAD_REQUEST);
