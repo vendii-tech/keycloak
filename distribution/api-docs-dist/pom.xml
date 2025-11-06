@@ -21,7 +21,7 @@
     <parent>
         <artifactId>keycloak-distribution-parent</artifactId>
         <groupId>org.keycloak</groupId>
-        <version>26.0.17</version>
+        <version>26.0.17-log-user-deletion</version>
     </parent>
 
     <artifactId>keycloak-api-docs-dist</artifactId>
