@@ -5,7 +5,7 @@ ARG KEYCLOAK_DIST=https://github.com/keycloak/keycloak/releases/download/$KEYCLO
 
 RUN dnf install -y tar gzip
 
-ADD $KEYCLOAK_DIST /tmp/keycloak/
+COPY $KEYCLOAK_DIST /tmp/keycloak/
 
 # The next step makes it uniform for local development and upstream built.
 # If it is a local tar archive then it is unpacked, if from remote is just downloaded.
